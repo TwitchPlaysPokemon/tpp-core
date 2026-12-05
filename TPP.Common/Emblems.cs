@@ -111,7 +111,8 @@ public static class Emblems
         [102] = "Luminescent Platinum",
         [103] = "Peridot",
         [104] = "Switch LeafGreen",
-        [105] = "Ghost Grey"
+        [105] = "Ghost Grey",
+        [106] = "Randomized Sun"
     };
 
     public static string FormatEmblem(int emblemNum)
