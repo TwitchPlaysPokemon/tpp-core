@@ -27,10 +27,6 @@
 		<ProjectReference Include="..\TPP.Persistence.MongoDB\TPP.Persistence.MongoDB.csproj" />
 		<ProjectReference Include="..\TPP.Twitch.EventSub\TPP.Twitch.EventSub.csproj" />
 	</ItemGroup>
-    
-    <ItemGroup>
-      <PackageReference Include="System.Text.Json" Version="11.0.1" />
-    </ItemGroup>
 
 	<ItemGroup>
 		<EmbeddedResource Include="Resources/*" />

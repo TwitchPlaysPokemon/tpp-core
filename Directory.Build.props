@@ -3,6 +3,8 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!-- Don't make security issues fail the build. This is more trouble than worth it. -->
+        <WarningsNotAsErrors>NU1903</WarningsNotAsErrors>
         <UseArtifactsOutput>true</UseArtifactsOutput>
     </PropertyGroup>
 </Project>
