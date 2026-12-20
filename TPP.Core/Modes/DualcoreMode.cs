@@ -16,6 +16,7 @@ public sealed class DualcoreMode : IWithLifecycle
     private readonly ModeBase _modeBase;
     private readonly WebsocketBroadcastServer _broadcastServer;
     private readonly DatabaseLock _databaseLock;
+    private readonly MatchmakerServer? _matchmakerServer;
 
     public DualcoreMode(ILoggerFactory loggerFactory, BaseConfig baseConfig, CancellationTokenSource cancellationTokenSource)
     {
@@ -26,6 +27,7 @@ public sealed class DualcoreMode : IWithLifecycle
         (_broadcastServer, overlayConnection) = Setups.SetUpOverlayServer(loggerFactory,
             baseConfig.OverlayWebsocketHost, baseConfig.OverlayWebsocketPort);
         _modeBase = new ModeBase(loggerFactory, repos, baseConfig, stopToken, null, overlayConnection);
+        _matchmakerServer = Setups.SetUpMatchmakerServer(loggerFactory, baseConfig.Matchmaker);
         _databaseLock = new DatabaseLock(
             loggerFactory.CreateLogger<DatabaseLock>(), SystemClock.Instance, repos.KeyValueStore);
     }
@@ -36,7 +38,8 @@ public sealed class DualcoreMode : IWithLifecycle
         _logger.LogInformation("Dualcore mode starting");
         await TaskUtils.WhenAllFastExit(
             _modeBase.Start(cancellationToken),
-            _broadcastServer.Start(cancellationToken)
+            _broadcastServer.Start(cancellationToken),
+            _matchmakerServer?.Start(cancellationToken) ?? Task.CompletedTask
         );
         _logger.LogInformation("Dualcore mode ended");
     }

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- Gen 4 game tables the simulator is built from. Embedded, so a single-file publish carries them. -->
+        <EmbeddedResource Include="GameData\gen4\*" LogicalName="gen4/%(Filename)%(Extension)" />
+    </ItemGroup>
+</Project>

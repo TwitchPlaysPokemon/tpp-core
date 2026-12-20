@@ -3,4 +3,7 @@
         <ProjectReference Include="..\..\TPP.Core\TPP.Core.csproj"/>
         <ProjectReference Include="..\..\TPP.ArgsParsing\TPP.ArgsParsing.csproj"/>
     </ItemGroup>
+    <ItemGroup>
+        <Content Include="..\TPP.Matchmaker.Tests\Golden\compiled_sample.json" Link="compiled_sample.json" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
 </Project>

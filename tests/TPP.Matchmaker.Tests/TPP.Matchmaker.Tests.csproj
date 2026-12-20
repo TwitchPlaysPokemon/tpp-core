@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="..\..\TPP.Matchmaker\TPP.Matchmaker.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- Recorded expectations, see Golden/README.md. -->
+        <Content Include="Golden\**\*" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>

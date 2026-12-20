@@ -1,0 +1,35 @@
+{
+  "weights": {
+    "alive": 250,
+    "hp": 1,
+    "status": [
+      0,
+      120,
+      150,
+      80,
+      150,
+      200,
+      250
+    ],
+    "off_stage": 40,
+    "def_stage": 25,
+    "spe_stage": 30,
+    "acc_eva_stage": 20,
+    "confused": 60,
+    "leech_seed": 60,
+    "substitute": 80,
+    "screen": 40,
+    "stealth_rock": 40,
+    "spikes": 25,
+    "toxic_spikes": 20,
+    "speed_control": 60,
+    "threat": 300,
+    "perish": 150,
+    "trapped": 40,
+    "win": 100000
+  },
+  "policy": {
+    "iters": 64,
+    "doubles_keep": 4
+  }
+}

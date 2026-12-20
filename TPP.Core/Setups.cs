@@ -285,6 +285,15 @@ public static class Setups
         return databases;
     }
 
+    /// <summary>The matchmaker server, or null if it isn't configured. Loads the set file.</summary>
+    public static MatchmakerServer? SetUpMatchmakerServer(ILoggerFactory loggerFactory, MatchmakerConfig? config)
+    {
+        if (config == null) return null;
+        var service = TPP.Matchmaker.Matching.MatchService.Create(config.PokemonDbPath, config.MaxBattlesPerRequest);
+        return new MatchmakerServer(
+            loggerFactory.CreateLogger<MatchmakerServer>(), config.Host, config.Port, service);
+    }
+
     public static (WebsocketBroadcastServer, OverlayConnection) SetUpOverlayServer(
         ILoggerFactory loggerFactory, string wsHost, int wsPort)
     {

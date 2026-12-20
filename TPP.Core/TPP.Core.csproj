@@ -24,6 +24,7 @@
 		<ProjectReference Include="..\TPP.ArgsParsing\TPP.ArgsParsing.csproj" />
 		<ProjectReference Include="..\TPP.Inputting\TPP.Inputting.csproj" />
 		<ProjectReference Include="..\TPP.Match\TPP.Match.csproj" />
+		<ProjectReference Include="..\TPP.Matchmaker\TPP.Matchmaker.csproj" />
 		<ProjectReference Include="..\TPP.Persistence.MongoDB\TPP.Persistence.MongoDB.csproj" />
 		<ProjectReference Include="..\TPP.Twitch.EventSub\TPP.Twitch.EventSub.csproj" />
 	</ItemGroup>

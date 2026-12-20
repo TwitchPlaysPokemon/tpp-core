@@ -84,6 +84,37 @@
         }
       }
     },
+    "MatchmakerConfig": {
+      "description": "The matchmaker HTTP server, which makes balanced PBR matches on request. Disabled if null.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "Host": {
+          "description": "Host of the matchmaker HTTP server.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Port": {
+          "description": "Port of the matchmaker HTTP server.",
+          "type": "integer"
+        },
+        "PokemonDbPath": {
+          "description": "Path to the compiled pokeset file (pbrpokemondb.json) matches are drawn from.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "MaxBattlesPerRequest": {
+          "description": "The most battles a single match request may simulate, whatever the request asks for.",
+          "type": "integer"
+        }
+      }
+    },
     "StreamlabsConfig": {
       "description": "Donation handling via Streamlabs",
       "type": [
@@ -160,6 +191,9 @@
     "OverlayWebsocketPort": {
       "description": "Port of the HTTP server one may connect to to get overlay events through a websocket.",
       "type": "integer"
+    },
+    "Matchmaker": {
+      "$ref": "#/definitions/MatchmakerConfig"
     },
     "DiscordLoggingConfig": {
       "$ref": "#/definitions/DiscordLoggingConfig"

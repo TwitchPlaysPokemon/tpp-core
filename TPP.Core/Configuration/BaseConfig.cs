@@ -42,6 +42,9 @@ public sealed class BaseConfig : ConfigBase, IRootConfig
     [Description("Port of the HTTP server one may connect to to get overlay events through a websocket.")]
     public int OverlayWebsocketPort { get; init; } = 5001;
 
+    [Description("The matchmaker HTTP server, which makes balanced PBR matches on request. Disabled if null.")]
+    public MatchmakerConfig? Matchmaker { get; init; } = null;
+
     [Description("Required information to post log messages to discord. Logging to discord is disabled if null.")]
     public DiscordLoggingConfig? DiscordLoggingConfig { get; init; } = null;
 
@@ -80,6 +83,18 @@ public sealed class ChatConfig : ConfigBase
 
     /* whether to send out messages forwarded from the old core through the "messagequeue_in" collection */
     public bool SendOutForwardedMessages { get; init; } = true;
+}
+
+public sealed class MatchmakerConfig : ConfigBase
+{
+    [Description("Host of the matchmaker HTTP server.")]
+    public string Host { get; init; } = "127.0.0.1";
+    [Description("Port of the matchmaker HTTP server.")]
+    public int Port { get; init; } = 5020;
+    [Description("Path to the compiled pokeset file (pbrpokemondb.json) matches are drawn from.")]
+    public string PokemonDbPath { get; init; } = "pbrpokemondb.json";
+    [Description("The most battles a single match request may simulate, whatever the request asks for.")]
+    public int MaxBattlesPerRequest { get; init; } = 2_000_000;
 }
 
 public sealed class DiscordLoggingConfig : ConfigBase

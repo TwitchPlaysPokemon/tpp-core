@@ -32,6 +32,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPP.Twitch.EventSub", "TPP.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPP.Twitch.EventSub.Tests", "tests\TPP.Twitch.EventSub.Tests\TPP.Twitch.EventSub.Tests.csproj", "{5CB175CD-FF22-4117-AC62-F103C4AC8712}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPP.Matchmaker", "TPP.Matchmaker\TPP.Matchmaker.csproj", "{6B0E3A54-7C1D-4E55-9A39-2F5D7C1B8E01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TPP.Matchmaker.Tests", "tests\TPP.Matchmaker.Tests\TPP.Matchmaker.Tests.csproj", "{9D4C7F12-3E8A-4B6F-8C25-71A0E4D3B902}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -102,5 +106,13 @@ Global
 		{5CB175CD-FF22-4117-AC62-F103C4AC8712}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5CB175CD-FF22-4117-AC62-F103C4AC8712}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5CB175CD-FF22-4117-AC62-F103C4AC8712}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B0E3A54-7C1D-4E55-9A39-2F5D7C1B8E01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B0E3A54-7C1D-4E55-9A39-2F5D7C1B8E01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B0E3A54-7C1D-4E55-9A39-2F5D7C1B8E01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B0E3A54-7C1D-4E55-9A39-2F5D7C1B8E01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D4C7F12-3E8A-4B6F-8C25-71A0E4D3B902}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D4C7F12-3E8A-4B6F-8C25-71A0E4D3B902}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D4C7F12-3E8A-4B6F-8C25-71A0E4D3B902}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D4C7F12-3E8A-4B6F-8C25-71A0E4D3B902}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

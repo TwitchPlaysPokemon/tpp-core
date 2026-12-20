@@ -28,6 +28,7 @@ public sealed class Matchmode : IWithLifecycle
     private readonly ModeBase _modeBase;
     private readonly WebsocketBroadcastServer _broadcastServer;
     private readonly OverlayConnection _overlayConnection;
+    private readonly MatchmakerServer? _matchmakerServer;
     private readonly IBank<User> _pokeyenBank;
     private readonly IUserRepo _userRepo;
     private IBettingPeriod<User>? _bettingPeriod = null;
@@ -46,6 +47,7 @@ public sealed class Matchmode : IWithLifecycle
         (_broadcastServer, _overlayConnection) = Setups.SetUpOverlayServer(loggerFactory,
             baseConfig.OverlayWebsocketHost, baseConfig.OverlayWebsocketPort);
         _modeBase = new ModeBase(loggerFactory, repos, baseConfig, _stopToken, null, _overlayConnection);
+        _matchmakerServer = Setups.SetUpMatchmakerServer(loggerFactory, baseConfig.Matchmaker);
         var bettingCommands = new BettingCommands(() => _bettingPeriod);
         foreach (Command command in bettingCommands.Commands)
             _modeBase.InstallAdditionalCommand(command);
@@ -66,7 +68,8 @@ public sealed class Matchmode : IWithLifecycle
                 // We reached here through the stop token. Need to shut down the rest using the regular stop token now.
                 _cancellationTokenSource.Cancel();
         });
-        await TaskUtils.WhenAllFastExit(modeBaseTask, overlayWebsocketTask, handleStopTask);
+        Task matchmakerTask = _matchmakerServer?.Start(cancellationToken) ?? Task.CompletedTask;
+        await TaskUtils.WhenAllFastExit(modeBaseTask, overlayWebsocketTask, handleStopTask, matchmakerTask);
         _logger.LogInformation("Matchmode ended");
     }
 
