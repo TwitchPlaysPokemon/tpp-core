@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
-      <PackageReference Include="NodaTime" Version="3.3.7" />
+      <PackageReference Include="NodaTime" Version="3.3.9" />
     </ItemGroup>
 
     <ItemGroup>
